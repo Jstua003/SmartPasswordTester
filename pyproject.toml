@@ -1,0 +1,26 @@
+[project]
+name = "smart-password-tester"
+version = "0.1.0"
+description = "Checks how strong a password is against known attack patterns and suggests improvements"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "UP", "SIM", "PT", "RUF", "ANN"]
+# These two ask for any()/all() and one-line if/else. The scripts are written for
+# readers new to Python, so they keep plain for loops and if/else blocks instead.
+ignore = ["SIM108", "SIM110"]
+
+[tool.mypy]
+strict = true
+files = ["smart_password_tester.py", "tests"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
